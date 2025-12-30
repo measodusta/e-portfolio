@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mea Sodusta | E-Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- FRONT PAGE -->
+<div class="front-page" id="frontPage">
+    <h1>Welcome to My E-Portfolio</h1>
+    <p>Explore my skills, projects, and works</p>
+    <button onclick="showPortfolio()">Enter Portfolio</button>
+</div>
+
+<!-- MAIN PORTFOLIO -->
+<div class="main-portfolio" id="mainPortfolio" style="display:none;">
+    <header>
+        <h1>Mea Sodusta</h1>
+        <nav>
+            <a href="#" onclick="showSection('home')">Home</a>
+            <a href="#" onclick="showSection('about')">About</a>
+            <a href="#" onclick="showSection('skills')">Skills</a>
+            <a href="#" onclick="showSection('projects')">Projects</a>
+            <a href="#" onclick="showSection('contact')">Contact</a>
+        </nav>
+    </header>
+
+    <section id="aboutSection" style="display:none;">
+        <h2>About Me</h2>
+        <p>Hello! I am <b>Mea Sodusta</b>, a student eager to learn technology and improve my skills.</p>
+    </section>
+
+    <section id="skillsSection" style="display:none;">
+        <h2>Skills</h2>
+        <ul>
+            <li>Basic Computer Skills</li>
+            <li>Microsoft Word & PowerPoint</li>
+            <li>Research Writing</li>
+        </ul>
+    </section>
+
+    <section id="projectsSection" style="display:none;">
+        <h2>Projects</h2>
+        <ul>
+            <li>Research Paper</li>
+            <li>School Presentations</li>
+            <li>HTML/CSS Activities</li>
+        </ul>
+    </section>
+
+    <section id="contactSection" style="display:none;">
+        <h2>Contact</h2>
+        <p>Email: measodusta@gmail.com</p>
+        <p>Facebook: Mea Sodusta</p>
+        <p>Tiktok: @measodusta</p>
+    </section>
+
+    <footer>
+        <p>© 2026 Mea Sodusta</p>
+    </footer>
+</div>
+
+<script>
+function showPortfolio(){
+    document.getElementById("frontPage").style.display = "none";
+    document.getElementById("mainPortfolio").style.display = "block";
+    hideAllSections();
+}
+
+function hideAllSections(){
+    const sections = ['about','skills','projects','contact'];
+    sections.forEach(function(sec){
+        document.getElementById(sec+'Section').style.display = 'none';
+    });
+}
+
+function showSection(section){
+    if(section === 'home'){
+        document.getElementById("frontPage").style.display = "flex";
+        document.getElementById("mainPortfolio").style.display = "none";
+    } else {
+        document.getElementById("frontPage").style.display = "none";
+        document.getElementById("mainPortfolio").style.display = "block";
+        hideAllSections();
+        document.getElementById(section+'Section').style.display = 'block';
+    }
+}
+</script>
+
+</body>
+      </html>
